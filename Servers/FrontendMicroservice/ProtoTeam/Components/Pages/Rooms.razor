@@ -1,0 +1,72 @@
+﻿@page "/rooms"
+@using ProtoTeam.Core
+@using ProtoTeam.Services
+@using ProtoTeam.ViewModels
+@rendermode InteractiveServer
+@inject IRoomService RoomService
+@inject RoomStateService RoomState
+
+<h3>Rooms</h3>
+
+@if (!HouseRooms.Any())
+{
+    <Button onclick="@LoadData" Color="ButtonColor.Primary" style="width: 100%; height: 100%; font-size: 50pt">
+        <Icon Name="IconName.PlugFill"></Icon>
+        Connect to hub
+    </Button>
+}
+else
+{
+    <Accordion AlwaysOpen="true">
+        @foreach (var r in HouseRooms)
+        {
+            <AccordionItem Title="@r.Name">
+                <Content>
+                    <Grid TItem="ComponentViewModel"
+                          Class="table table-hover table-bordered table-striped"
+                          Data="r.Components"
+                          AllowPaging="true"
+                          PageSize="5"
+                          AllowSorting="true"
+                          AllowSelection="false"
+                          Responsive="true">
+                        <GridColumns>
+                            <GridColumn TItem="ComponentViewModel" HeaderText="ID" PropertyName="Id" SortKeySelector="item => item.Id">
+                                @context.Id
+                            </GridColumn>
+                            <GridColumn TItem="ComponentViewModel" HeaderText="Type" PropertyName="ComponentType" SortKeySelector="item => item.ComponentType">
+                                @context.ComponentType
+                            </GridColumn>
+                            <GridColumn TItem="ComponentViewModel" HeaderText="Status" PropertyName="Status" SortKeySelector="item => item.Status">
+                                <HeaderContent>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span>Status</span>
+                                        <Button Color="ButtonColor.Primary"
+                                                Size="ButtonSize.Small"
+                                                Active="true"
+                                                Disabled="@(!r.Components.Any())"
+                                                @onclick="() => ToggleAll(r)">
+                                            Toggle all
+                                        </Button>
+                                    </div>
+                                </HeaderContent>
+                                <ChildContent>
+                                    @if (context.ComponentType == "outlet")
+                                    {
+                                        <Switch @bind-Value="context.Status"/>
+                                    }
+                                    else
+                                    {
+                                        <Switch Disabled="true"
+                                                Value="@context.Status"
+                                                ValueExpression="() => context.Status" />
+                                    }
+                                </ChildContent>
+                            </GridColumn>
+                        </GridColumns>
+                    </Grid>
+                </Content>
+            </AccordionItem>
+        }
+    </Accordion>
+}

@@ -1,0 +1,68 @@
+﻿@page "/HouseOverview"
+@using ProtoTeam.Core
+@rendermode InteractiveServer
+@using ProtoTeam.Services
+@inject IRoomService RoomService
+@inject RoomStateService RoomState
+
+<h3>House Overview</h3>
+
+@if (!HouseRooms.Any())
+{
+    <Button onclick="@LoadData" Color="ButtonColor.Primary" style="width: 100%; height: 100%; font-size: 50pt">
+        <Icon Name="IconName.PlugFill"></Icon>
+        Connect to hub
+    </Button>
+}
+else
+{
+    <div class="grid-container">
+        <div class="grid-item top-left">
+            <Button onclick="@ToggleBedroom" style="width: 100%; height: 100%; font-size: 50pt" Color="@(BedroomStatus ? ButtonColor.Success : ButtonColor.Secondary)">Bedroom</Button>
+        </div>
+        <div class="grid-item top-right">
+            <Button onclick="@ToggleBathroom" style="width: 100%; height: 100%; font-size: 50pt" Color="@(BathroomStatus ? ButtonColor.Success : ButtonColor.Secondary)">Bathroom</Button>
+        </div>
+        <div class="grid-item bottom-left">
+            <Button onclick="@ToggleKitchen" style="width: 100%; height: 100%; font-size: 50pt" Color="@(KitchenStatus ? ButtonColor.Success : ButtonColor.Secondary)">Kitchen</Button>
+        </div>
+        <div class="grid-item bottom-right">
+            <Button onclick="@ToggleLivingRoom" style="width: 100%; height: 100%; font-size: 50pt" Color="@(LivingRoomStatus ? ButtonColor.Success : ButtonColor.Secondary)">Living Room</Button>
+        </div>
+    </div>
+}
+
+
+<style>
+    .grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;        
+        height: 86vh;        
+    }
+
+    .grid-item {
+        display: flex;
+        border: 1px solid #000000;        
+        padding: 1rem;
+        box-sizing: border-box;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .top-left {
+        background-color: black;
+    }
+
+    .top-right {
+        background-color: black;
+    }
+
+    .bottom-left {
+        background-color: black
+    }
+
+    .bottom-right {
+        background-color: black;
+    }    
+</style>
